@@ -1,4 +1,5 @@
 [app]
+android.ndk = 25b
 title = CleanRota
 package.name = cleanrota
 package.domain = org.cvsu
