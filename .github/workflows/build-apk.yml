@@ -28,6 +28,15 @@ jobs:
           pip install "cython<3"
           pip install git+https://github.com/kivy/buildozer.git
 
+      - name: Build APK (first pass, downloads the Android SDK)
+        run: buildozer -v android debug || true
+
+      - name: Install stable build-tools
+        run: |
+          SDK=$HOME/.buildozer/android/platform/android-sdk
+          yes | $SDK/tools/bin/sdkmanager --sdk_root=$SDK "build-tools;34.0.0" || true
+          ls $SDK/build-tools
+
       - name: Build APK
         run: buildozer -v android debug
 
